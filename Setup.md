@@ -77,64 +77,24 @@ docker compose up –build
 
 ### 來源
 
-<b style="font-weight:normal;" id="docs-internal-guid-6e1ad609-7fff-7906-928b-1f46e0c8aa0b"><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:decimal;font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1"></li></ol><div dir="ltr" style="margin-left:0pt;" align="left">
+<b style="font-weight:normal;" id="docs-internal-guid-ef1893ce-7fff-dd4b-88d8-3307bb10ee01"><div dir="ltr" style="margin-left:0pt;" align="left">
 來源 | https://github.com/nextcloud/server
 -- | --
 分支(branch) | master
 提交(commit) | 821800941b937c1bb0d5c20c707ba67521265288
-提交日期 | 2023/12/26
-同步日期 | 2023/12/26
 版本 | 28.0.1
-版本日期 | 2023/12/26
-
+日期 | 2023/12/26
 </div></b>
 
-第一筆元件
-<b style="font-weight:normal;" id="docs-internal-guid-8c33d891-7fff-e870-f8e9-f29b79e7b7de"><div dir="ltr" style="margin-left:0pt;" align="left">
-組建名稱 | admin_audit
--- | --
-版本控制系統 | Git
-來源碼儲存庫 | git@dev.steps.tw:ru8tp6/nextcloud.server.git
-儲存庫分支 | i18n
-翻譯檔案格式 | gettext PO 檔
-翻譯檔案遮罩 | translationfiles/*/admin_audit.po
-儲存庫推送URL | git@dev.steps.tw:ru8tp6/nextcloud.server.git
-推送分支 | i18n
-單語的基底語言檔 |  
-新翻譯的模板 | translationfiles/templates/admin_audit.pot
-語言篩選 | ^(zh_TW)$
+### 翻譯
+3.1.1. server
+官方翻譯轉換工具：
+https://github.com/nextcloud/docker-ci/tree/master/translations/translationtool
 
-</div></b>
+請下載「translationtool.phar」檔案，並放在專案根目錄。
 
-來源儲存庫相同
-如果使用的儲存庫來源相同，則可以使用以下方式建立(需先建立第一筆元件)
-替換 {組件名稱}
-<b style="font-weight:normal;" id="docs-internal-guid-272cc16b-7fff-405b-cce7-560053d99471"><div dir="ltr" style="margin-left:0pt;" align="left">
-組建名稱 | {組件名稱}
--- | --
-版本控制系統 | Git
-來源碼儲存庫 | weblate://{專案}/{第一筆元件}
-儲存庫分支 | i18n
-翻譯檔案格式 | gettext PO 檔
-翻譯檔案遮罩 | translationfiles/*/{組件名稱}.po
-儲存庫推送URL |  
-推送分支 | i18n
-單語的基底語言檔 |  
-新翻譯的模板 | translationfiles/templates/{組件名稱}.pot
-語言篩選 | ^(zh_TW)$
-
-</div></b>
-
-還原步驟：
-json to po
-
-使用內建開發docer環境
-```bash
-cd .devcontainer
-docker-compose up -d
-```
 安裝套件
-```bash
+```
 apt udpate
 apt install gettext
 apt install pip
@@ -142,26 +102,130 @@ apt install php-xml
 ```
 
 產生pot
-https://github.com/nextcloud/docker-ci/tree/master/translations/translationtool
-```bash
+```
 php translationtool.phar create-pot-files
 ```
 
 製作po
-```bash
+```
+# 複製一份templates為zh_TW
 cp -a translationfiles/templates translationfiles/zh_TW
 
-# 執行自製腳本
+# 執行自製腳本(會將zh_TW中的.pot改為.po)
 sh pot2po.sh
 ```
 
-把json放入po
-```bash
+將現有的json翻譯放入po檔 (正體中文)
+```
 python python/jsonToPo.py
 ```
 
-po to json(js)
-translationtool.phar檔案要放在專案的根目錄
-```bash
+如果po檔案有新翻譯，則使用此命令，可將po檔案轉回json
+```
 php translationtool.phar convert-po-files
 ```
+
+server 組件清單
+```
+admin_audit
+cloud_federation_api
+comments
+contactsinteraction
+core
+dashboard
+dav
+encryption
+federatedfilesharing
+federation
+files
+files_external
+files_reminders
+files_sharing
+files_trashbin
+files_versions
+lib
+lookup_server_connector
+oauth2
+provisioning_api
+settings
+sharebymail
+systemtags
+theming
+twofactor_backupcodes
+updatenotification
+user_ldap
+user_status
+weather_status
+workflowengine
+```
+
+Weblate 翻譯元件：
+這邊已 admin_audit舉例，後續操作都一樣，建完上面清單的即可。
+<b style="font-weight:normal;" id="docs-internal-guid-e2fc8b5c-7fff-eac9-ff7e-0757ce646217"><div dir="ltr" style="margin-left:0pt;" align="left">
+組件名稱 | admin_audit
+-- | --
+檔案格式 | gettext PO 檔
+檔案遮罩 | translationfiles/*/admin_audit.po
+單語言的基底語言檔 |  
+語言篩選 | ^(zh_TW)$
+</div></b>
+
+以此為範本，將上述清單建立組件
+<b style="font-weight:normal;" id="docs-internal-guid-48b459d2-7fff-1b56-d1ec-190603b9351d"><div dir="ltr" style="margin-left:0pt;" align="left">
+組件名稱 | {組件名稱}
+-- | --
+檔案格式 | gettext PO 檔
+檔案遮罩 | translationfiles/*/{組件名稱}.po
+單語言的基底語言檔 |  
+語言篩選 | ^(zh_TW)$
+</div></b>
+
+### 建立Demo測試
+環境：Ubuntu 22.04
+工具：Docker、Docker-Compose
+
+下載專案
+```
+git clone https://github.com/nextcloud/server.git
+```
+
+進入專案的子模組
+```
+cd ~/server/3rdparty
+```
+
+初始化和更新子模組
+```
+git submodule update --init
+```
+
+進入開發資料夾
+```
+cd ~/server/.devcontainer
+```
+
+運行docker
+```
+docker-compose up -d
+```
+
+訪問網站
+```
+瀏覽器輸入：localhost
+```
+
+安裝
+```
+安裝畫面可以選擇使用SQLite與PostgreSQL：
+SQLite：就資料填一填就可以安裝了。
+PostgreSQL：
+Username: postgres
+Password: postgres
+Database: postgres
+```
+
+附註：
+如果要重新安裝，請刪除或更名備份~/project/nextcloud.server/config/config.php。
+注意：
+要檢查 ~/project/data 底下的資料夾有沒有影響安裝。
+例如：原本有一個steps使用者，重新安裝時，如果沒有刪除data底下的使用者資料夾，就會衝突無法新增steps使用者，導致無法安裝。
