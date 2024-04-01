@@ -87,7 +87,7 @@ docker compose up –build
 </div></b>
 
 ### 翻譯
-3.1.1. server
+
 官方翻譯轉換工具：
 https://github.com/nextcloud/docker-ci/tree/master/translations/translationtool
 
