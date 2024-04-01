@@ -1,1 +1,1 @@
-Welcome to the nextcloud.server wiki!
+* [Setup](https://github.com/Hunger-King/nextcloud.server/wiki/Setup)
